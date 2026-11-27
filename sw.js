@@ -9,7 +9,7 @@
  *    en arriere-plan : chargement instantane, mise a jour discrete.
  * Les CDN externes (Supabase, Chart.js, polices…) ne sont pas interceptes.
  */
-const CACHE = 'haccp-pro-v499';
+const CACHE = 'haccp-pro-v500';
 const CORE = [
   './',
   './accueil.html',
@@ -26,6 +26,7 @@ const CORE = [
   './script.js',
   './patch_photo_bl.js',
   './pms_generateur.js',
+  './dossier_admin.js',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
