@@ -183,11 +183,11 @@ html, body { max-width: 100%; overflow-x: hidden; }
      emailjs + dexie passés en defer pour ne plus bloquer le rendu initial de la page. -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer onerror="console.warn('CDN non chargé: emailjs')"></script>
 <script src="https://cdn.jsdelivr.net/npm/dexie@3.2.7/dist/dexie.min.js" defer onerror="console.warn('CDN non chargé: dexie')"></script>
-    <link rel="stylesheet" href="style.css?v=520">
-    <script src="pms_secteurs.js?v=520" defer></script>
-    <script src="script.js?v=520" defer></script>
-<script src="patch_photo_bl.js?v=520" defer></script>
-<script src="pms_generateur.js?v=520" defer></script>
+    <link rel="stylesheet" href="style.css?v=521">
+    <script src="pms_secteurs.js?v=521" defer></script>
+    <script src="script.js?v=521" defer></script>
+<script src="patch_photo_bl.js?v=521" defer></script>
+<script src="pms_generateur.js?v=521" defer></script>
 <script src="dossier_admin.js?v=18" defer></script>
 </head>
 <body>
@@ -4077,13 +4077,27 @@ html, body { max-width: 100%; overflow-x: hidden; }
       #nomosBarHaccp button{flex-shrink:0;border:none;border-radius:10px;font-family:inherit;font-weight:800;font-size:.82rem;padding:10px 14px;cursor:pointer}
       #nomosBarHaccp .nb-back{background:rgba(255,255,255,.12);color:#fff}
       #nomosBarHaccp .nb-home{background:linear-gradient(135deg,#4ade80,#22c55e);color:#0a0e1a}
+      #nomosBarHaccp .nb-maj{flex:1;min-width:0;background:rgba(255,255,255,.08);color:#93c5fd;font-size:.78rem;padding:10px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       #nomosBarHaccp .nb-brand{flex:1;text-align:center;color:rgba(255,255,255,.55);font-size:.7rem;font-weight:700;letter-spacing:.04em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
       body{padding-bottom:64px !important}
       @media print{#nomosBarHaccp{display:none !important}}
     </style>
+    <script>
+      // 🔄 Actualiser : vide les anciennes versions gardées par le téléphone et recharge l'app à jour
+      function nomosActualiser(){
+        if (!confirm('Actualiser l\'application ?\n\nUne saisie en cours non enregistrée peut être perdue.')) return;
+        var b = document.querySelector('#nomosBarHaccp .nb-maj'); if (b) b.textContent = '⏳ Mise à jour…';
+        var fin = function(){ try { location.replace(location.pathname + '?maj=' + Date.now() + location.hash); } catch(e){ location.reload(); } };
+        var etapes = [];
+        try { if (window.caches && caches.keys) etapes.push(caches.keys().then(function(k){ return Promise.all(k.map(function(x){ return caches.delete(x); })); })); } catch(e){}
+        try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) etapes.push(navigator.serviceWorker.getRegistrations().then(function(r){ return Promise.all(r.map(function(x){ return x.update().catch(function(){}); })); })); } catch(e){}
+        Promise.all(etapes).then(fin, fin);
+        setTimeout(fin, 4000);
+      }
+    </script>
     <div id="nomosBarHaccp">
       <button class="nb-back" onclick="(typeof appGoBack==='function')?appGoBack():history.back()" aria-label="Retour">← Retour</button>
-      <span class="nb-brand">Nomos Traça · Nomos</span>
+      <button class="nb-maj" onclick="nomosActualiser()" aria-label="Actualiser l'application">🔄 Actualiser</button>
       <button class="nb-home" onclick="location.href='accueil.html'" aria-label="Accueil Nomos">🏠 Accueil Nomos</button>
     </div>
 <!-- ============ MODAL — DEVIS CAPTEURS / RELEVÉS AUTOMATIQUES ============ -->
